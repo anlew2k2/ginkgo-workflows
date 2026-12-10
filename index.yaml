@@ -1,0 +1,2 @@
+# Workflow registry. New runs use `current`; roll back by pointing `current` at an older version.
+workflows: []
