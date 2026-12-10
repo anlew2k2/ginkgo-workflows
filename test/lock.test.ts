@@ -17,7 +17,16 @@ describe("pnpm lock", () => {
     const fixture = await makeFixture();
     const before = await readLock(fixture.root);
     await fixture.write("versions.lock", before.trimEnd());
-    for (const path of ["README.md", "index.yaml", "stages/build.md", "steps/build-plan.md", "steps/lint.md", "steps/build-synthesis.md", "actions/run-lint.md", "actions/check-style.md"]) {
+    for (const path of [
+      "README.md",
+      "index.yaml",
+      "stages/build.md",
+      "steps/build-plan.md",
+      "steps/lint.md",
+      "steps/build-synthesis.md",
+      "actions/run-lint.md",
+      "actions/check-style.md",
+    ]) {
       await fixture.write(`demo/v1.1.0/${path}`, await readFile(join(fixture.root, DEMO, path), "utf8"));
     }
     expect(await fixture.lock()).toEqual([expect.stringMatching(/^demo\/v1\.1\.0 sha256:/)]);

@@ -16,14 +16,7 @@ export const VERSION_INDEX_FILE = "index.yaml";
 export const VERSION_README_FILE = "README.md";
 
 /** Top-level directories that hold tooling, not workflows. They can never be workflow slugs. */
-export const RESERVED_TOP_LEVEL_DIRS: ReadonlySet<string> = new Set([
-  "_site",
-  "coverage",
-  "dist",
-  "node_modules",
-  "scripts",
-  "test",
-]);
+export const RESERVED_TOP_LEVEL_DIRS: ReadonlySet<string> = new Set(["_site", "coverage", "dist", "node_modules", "scripts", "test"]);
 
 /** Orders `vX.Y.Z` labels numerically; both must match VERSION. */
 export function compareVersions(a: string, b: string): number {

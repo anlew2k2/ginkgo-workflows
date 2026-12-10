@@ -5,10 +5,7 @@ import { promisify } from "node:util";
 
 const run = promisify(execFile);
 
-export type CommittedFile =
-  | { readonly kind: "found"; readonly text: string }
-  | { readonly kind: "no-file" }
-  | { readonly kind: "no-ref" };
+export type CommittedFile = { readonly kind: "found"; readonly text: string } | { readonly kind: "no-file" } | { readonly kind: "no-ref" };
 
 /** True when `root` is the top level of a Git work tree. */
 export async function isGitRoot(root: string): Promise<boolean> {

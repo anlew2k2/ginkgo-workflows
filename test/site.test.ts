@@ -53,7 +53,18 @@ describe("pnpm serve", () => {
 
   it("does not list folders or serve files outside the publishable tree", async () => {
     const base = await start(await fixtureWithTooling());
-    for (const path of ["/", `/${DEMO}/`, `/${DEMO}`, "/demo/", "/README.md", "/scripts/check.ts", "/package.json", `/${DEMO}/../../scripts/check.ts`, "/%2e%2e/etc/passwd", "/%E0%A4%A"]) {
+    for (const path of [
+      "/",
+      `/${DEMO}/`,
+      `/${DEMO}`,
+      "/demo/",
+      "/README.md",
+      "/scripts/check.ts",
+      "/package.json",
+      `/${DEMO}/../../scripts/check.ts`,
+      "/%2e%2e/etc/passwd",
+      "/%E0%A4%A",
+    ]) {
       const response = await fetch(`${base}${path}`);
       expect({ path, status: response.status }).toEqual({ path, status: 404 });
     }

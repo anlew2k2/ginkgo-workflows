@@ -10,9 +10,7 @@ const NEWLINE = new Uint8Array([0x0a]);
 
 export function versionHash(files: readonly VersionFile[]): string {
   const encoder = new TextEncoder();
-  const sorted = files
-    .map((file) => ({ file, pathBytes: encoder.encode(file.path) }))
-    .toSorted((a, b) => compareBytes(a.pathBytes, b.pathBytes));
+  const sorted = files.map((file) => ({ file, pathBytes: encoder.encode(file.path) })).toSorted((a, b) => compareBytes(a.pathBytes, b.pathBytes));
   const digest = createHash("sha256");
   let previous: Uint8Array | undefined;
   for (const { file, pathBytes } of sorted) {

@@ -44,7 +44,8 @@ export async function checkVersion(root: string, slug: string, version: string):
     issues.push(issue(at(path), `referenced ${what} is missing`));
   }
   for (const file of tree.files) {
-    if (!declared.has(file.path)) issues.push(issue(at(file.path), "is not referenced by index.yaml (only README.md, index.yaml and referenced files are allowed)"));
+    if (!declared.has(file.path))
+      issues.push(issue(at(file.path), "is not referenced by index.yaml (only README.md, index.yaml and referenced files are allowed)"));
   }
   const readable = fileSet.every((path) => present.has(path) && !tree.symlinks.includes(path));
   const hash = readable ? await hashFiles(dir, fileSet) : undefined;

@@ -53,8 +53,14 @@ export async function entryKind(path: string): Promise<EntryKind> {
 /** Names of the direct subdirectories and other entries of `dir`. */
 export async function listDir(dir: string): Promise<{ dirs: string[]; files: string[] }> {
   const entries = await readdir(dir, { withFileTypes: true });
-  const dirs = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name).toSorted();
-  const files = entries.filter((entry) => !entry.isDirectory()).map((entry) => entry.name).toSorted();
+  const dirs = entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .toSorted();
+  const files = entries
+    .filter((entry) => !entry.isDirectory())
+    .map((entry) => entry.name)
+    .toSorted();
   return { dirs, files };
 }
 

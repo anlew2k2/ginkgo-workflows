@@ -17,7 +17,9 @@ const SYNTH = "      - {id: synthesis, type: synthesis, instruction: steps/build
 
 describe("index.yaml shape", () => {
   it("rejects unknown keys at every level", async () => {
-    const issues = await issuesFor(`title: x\nstages:\n  - id: build\n    instruction: stages/build.md\n    name: Build\n    steps:\n      - {id: synthesis, type: synthesis, instruction: steps/build-synthesis.md, timeout: 5}\n`);
+    const issues = await issuesFor(
+      `title: x\nstages:\n  - id: build\n    instruction: stages/build.md\n    name: Build\n    steps:\n      - {id: synthesis, type: synthesis, instruction: steps/build-synthesis.md, timeout: 5}\n`,
+    );
     expect(issues).toContain(`${FILE}: unknown key \`title\``);
     expect(issues).toContain(`${FILE}: stages[0]: unknown key \`name\``);
     expect(issues).toContain(`${FILE}: stage \`build\` steps[0] (\`synthesis\`): unknown key \`timeout\``);
@@ -59,9 +61,7 @@ describe("step rules", () => {
   });
 
   it("limits task dependencies to plan and task steps of the same stage", async () => {
-    const yaml = stage(
-      `${PLAN}      - {id: a, type: task, instruction: steps/a.md, depends_on: [synthesis, ghost, a, plan, plan]}\n${SYNTH}`,
-    );
+    const yaml = stage(`${PLAN}      - {id: a, type: task, instruction: steps/a.md, depends_on: [synthesis, ghost, a, plan, plan]}\n${SYNTH}`);
     const issues = await issuesFor(yaml, { "steps/a.md": "a\n" });
     expect(issues).toContain(`${FILE}: stage \`build\` step \`a\`: cannot depend on synthesis step \`synthesis\``);
     expect(issues).toContain(`${FILE}: stage \`build\` step \`a\`: depends on unknown step \`ghost\` (only steps of the same stage)`);
@@ -97,7 +97,10 @@ describe("step rules", () => {
   });
 
   it("checks action ids and duplicates", async () => {
-    const yaml = stage(`      - {id: synthesis, type: synthesis, instruction: steps/build-synthesis.md, actions: [Bad, ok, ok]}\n`, "actions: [run-lint, run-lint]\n");
+    const yaml = stage(
+      `      - {id: synthesis, type: synthesis, instruction: steps/build-synthesis.md, actions: [Bad, ok, ok]}\n`,
+      "actions: [run-lint, run-lint]\n",
+    );
     const issues = await issuesFor(yaml, { "actions/ok.md": "ok\n" });
     expect(issues).toContain(`${FILE}: top level: action \`run-lint\` is listed more than once`);
     expect(issues).toContain(`${FILE}: stage \`build\` step \`synthesis\`: action id \`Bad\` must match ^[a-z][a-z0-9-]{0,47}$`);
@@ -105,7 +108,10 @@ describe("step rules", () => {
   });
 
   it("requires every referenced action file", async () => {
-    const yaml = stage(`${PLAN}      - {id: synthesis, type: synthesis, instruction: steps/build-synthesis.md, actions: [missing-one]}\n`, "actions: [run-lint]\n");
+    const yaml = stage(
+      `${PLAN}      - {id: synthesis, type: synthesis, instruction: steps/build-synthesis.md, actions: [missing-one]}\n`,
+      "actions: [run-lint]\n",
+    );
     const issues = await issuesFor(yaml);
     expect(issues).toContain(`${DEMO}/actions/missing-one.md: referenced action file is missing`);
   });

@@ -6,7 +6,8 @@ Public content repository of Ginkgo workflows, served by GitHub Pages. ginkgo-se
 
 | Command | Does |
 | --- | --- |
-| `pnpm check` | typecheck + lint + size check + import check + unit tests + content check. Keep it green. |
+| `pnpm check` | typecheck + lint (oxlint type-aware) + format check + size check + import check + unit tests + content check. Keep it green. |
+| `pnpm format` | Prettier (`.prettierrc.json`, width 160), `.ts` files only; workflow content (Markdown, YAML) is never formatted, because published versions are hashed. |
 | `pnpm check:content [--base <ref>]` | Content rules only (`scripts/check.ts`). Base for the append-only lock check: `--base`, else `CHECK_BASE`, else `HEAD` and `HEAD~1`. |
 | `pnpm lock` | Append `versions.lock` lines for versions not locked yet; refuses versions that break a rule. |
 | `pnpm hash <slug> <version>` | Print a version's `sha256:` content hash. |

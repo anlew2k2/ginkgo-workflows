@@ -28,6 +28,11 @@ describe("versionHash", () => {
   });
 
   it("rejects duplicate paths", () => {
-    expect(() => versionHash([{ path: "a.md", content: bytes("1") }, { path: "a.md", content: bytes("2") }])).toThrow(/duplicate/);
+    expect(() =>
+      versionHash([
+        { path: "a.md", content: bytes("1") },
+        { path: "a.md", content: bytes("2") },
+      ]),
+    ).toThrow(/duplicate/);
   });
 });

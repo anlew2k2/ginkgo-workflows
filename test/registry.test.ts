@@ -15,7 +15,10 @@ describe("registry rules", () => {
 
   it("rejects bad slugs, bad versions and unknown keys", async () => {
     const fixture = await makeFixture();
-    await fixture.write("index.yaml", "workflows:\n  - {slug: Demo, current: v1.0.0}\n  - {slug: demo, current: 1.0}\n  - {slug: demo, current: v1.0.0, extra: 1}\nother: 1\n");
+    await fixture.write(
+      "index.yaml",
+      "workflows:\n  - {slug: Demo, current: v1.0.0}\n  - {slug: demo, current: 1.0}\n  - {slug: demo, current: v1.0.0, extra: 1}\nother: 1\n",
+    );
     const issues = await fixture.check();
     expect(issues).toContain("index.yaml: unknown key `other`");
     expect(issues).toContain("index.yaml: workflows[0]: `slug` must match ^[a-z][a-z0-9-]{0,31}$");
@@ -25,7 +28,10 @@ describe("registry rules", () => {
 
   it("rejects duplicate slugs and reserved slugs", async () => {
     const fixture = await makeFixture();
-    await fixture.write("index.yaml", "workflows:\n  - {slug: demo, current: v1.0.0}\n  - {slug: demo, current: v1.0.0}\n  - {slug: scripts, current: v1.0.0}\n");
+    await fixture.write(
+      "index.yaml",
+      "workflows:\n  - {slug: demo, current: v1.0.0}\n  - {slug: demo, current: v1.0.0}\n  - {slug: scripts, current: v1.0.0}\n",
+    );
     const issues = await fixture.check();
     expect(issues).toContain("index.yaml: slug `demo` is listed more than once");
     expect(issues).toContain("index.yaml: workflows[2]: slug `scripts` is reserved for tooling");

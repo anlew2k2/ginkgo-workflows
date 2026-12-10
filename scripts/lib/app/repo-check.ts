@@ -41,7 +41,12 @@ export async function checkRepo(root: string, options: CheckOptions = {}): Promi
     if (entry === undefined) {
       issues.push(issue(`${key}/`, `is not in ${LOCK_FILE}; run \`pnpm lock\` after the version is final`));
     } else if (result.hash !== undefined && result.hash !== entry.hash) {
-      issues.push(issue(`${key}/`, `content changed after release (${LOCK_FILE} line ${entry.line} has ${entry.hash}, now ${result.hash}); copy it to a new version instead`));
+      issues.push(
+        issue(
+          `${key}/`,
+          `content changed after release (${LOCK_FILE} line ${entry.line} has ${entry.hash}, now ${result.hash}); copy it to a new version instead`,
+        ),
+      );
     }
   }
   for (const entry of lock.entries) {
