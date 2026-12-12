@@ -6,6 +6,7 @@ Each workflow is a folder `<slug>/<vX.Y.Z>/` with an `index.yaml` (structure onl
 
 | Workflow | Description |
 | --- | --- |
+| `developer` | A software change in one repository: questions first, one confirmed plan, test-first slices, independent code reviews, a real acceptance run, delivered as a pushed Git branch. |
 | `universal` | Reference workflow for every role and fallback for tasks no role workflow covers: questions first, one confirmation of a complete plan, then an unattended run to a reviewed delivery. |
 | `product-owner` | From a product request to a reviewed PRD; read-only. |
 
