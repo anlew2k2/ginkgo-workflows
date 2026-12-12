@@ -1,0 +1,24 @@
+# Structure only; every instruction is a Markdown file in this folder.
+stages:
+  - id: intake
+    instruction: stages/intake.md
+    steps:
+      - {id: plan, type: plan, instruction: steps/intake-plan.md}
+      - {id: synthesis, type: synthesis, instruction: steps/intake-synthesis.md}
+  - id: discover
+    instruction: stages/discover.md
+    steps:
+      - {id: plan, type: plan, instruction: steps/discover-plan.md}
+      - {id: synthesis, type: synthesis, instruction: steps/discover-synthesis.md}
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - id: write-prd
+        type: task
+        instruction: steps/write-prd.md
+        actions: [draft-prd, ask-product-decisions]
+      - {id: synthesis, type: synthesis, instruction: steps/define-synthesis.md}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: synthesis, type: synthesis, instruction: steps/deliver-synthesis.md}
