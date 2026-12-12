@@ -1,6 +1,6 @@
 # AGENTS.md — ginkgo-workflows
 
-Public content repository of Ginkgo workflows, served by GitHub Pages. It holds YAML and Markdown only: do not add code, tests, package manifests or build tooling. ginkgo-server and ginkgo-worker never import anything from here; the contract is the file format (spec v3 `workflows.md`, server `docs/protocol.md` §1).
+Public content repository of Ginkgo workflows, served by GitHub Pages. It holds YAML and Markdown plus a single check script (`scripts/check.mjs`, one dependency: `yaml`). Keep it that way: no other code, tests or build tooling; extend the check script only when a rule really needs it, and keep it short. ginkgo-server and ginkgo-worker never import anything from here; the contract is the file format (spec v3 `workflows.md`, server `docs/protocol.md` §1).
 
 ## Layout
 
@@ -8,12 +8,13 @@ Public content repository of Ginkgo workflows, served by GitHub Pages. It holds 
 index.yaml                 registry: workflows: [{slug, current}]
 versions.lock              <slug>/<version> sha256:<hex>, append-only
 <slug>/<vX.Y.Z>/           README.md (first paragraph = description), index.yaml, stages/, steps/, actions/
-.github/workflows/pages.yml  publishes the repository to GitHub Pages on push to main
+scripts/check.mjs          `pnpm check` (rules below), `pnpm lock` (append lock lines)
+.github/workflows/pages.yml  check on push and pull request; publish to GitHub Pages from main after the check
 ```
 
 ## Rules
 
-- A released version folder is immutable. A change is a new version: copy, edit, append its lock line (command in README.md), commit; add it to the registry or switch `current` in a separate commit.
+- A released version folder is immutable. A change is a new version: copy, edit, `pnpm lock`, `pnpm check`, commit; add it to the registry or switch `current` in a separate commit.
 - Never edit or delete existing `versions.lock` lines; never delete a version.
 - A version folder contains only `README.md`, `index.yaml` and the files `index.yaml` references, all `.md` or `.yaml`; the hash covers every such file in the folder.
 - `index.yaml` holds structure only: stage and step ids, step types (`plan`, `task`, `synthesis`), `depends_on`, `writes_code`, `actions`, instruction paths. Each stage has exactly one `synthesis` and at most one `plan`. Every action referenced exists as `actions/<id>.md`.

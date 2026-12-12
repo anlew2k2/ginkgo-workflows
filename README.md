@@ -1,6 +1,6 @@
 # ginkgo-workflows
 
-Workflow definitions for Ginkgo, published as static files on GitHub Pages. This repository holds content only: YAML and Markdown, no code.
+Workflow definitions for Ginkgo, published as static files on GitHub Pages. This repository holds content (YAML and Markdown) plus one check script, `scripts/check.mjs`, that CI runs before publishing.
 
 Each workflow is a folder `<slug>/<vX.Y.Z>/` with an `index.yaml` (structure only) and Markdown instructions for its stages, steps and actions. The root `index.yaml` lists the workflows and the `current` version new runs use; `versions.lock` records the content hash of every released version and only ever grows. The Ginkgo server checks each version against its lock line the first time it uses it, and rejects a version whose structure or hash is wrong.
 
@@ -13,19 +13,12 @@ Each workflow is a folder `<slug>/<vX.Y.Z>/` with an `index.yaml` (structure onl
 
 1. Copy the closest version folder (usually the current `universal`) to the new version and edit the copy. Released folders never change.
 2. Keep only the files `index.yaml` references, plus `README.md`, in the version folder.
-3. Append the version's line to `versions.lock` (command below) and commit the folder with its lock line. Pushing to `main` publishes it.
+3. Run `pnpm lock` to append the version's line to `versions.lock`, then `pnpm check`, and commit the folder with its lock line. Pushing to `main` publishes it once CI's check passes.
 4. In a separate commit, add the workflow to `index.yaml` or point its `current` at the new version.
 
-Content hash of a version: SHA-256 over `<path>\n<byte length>\n<content>\n` for every file of the version folder, sorted by path.
+`pnpm check` checks the registry, the structure of every current version (the rules of the server's API 3.0 decoder), unreferenced or non-content files, placeholders, likely secrets, and that every version folder matches its `versions.lock` hash (SHA-256 over `<path>\n<byte length>\n<content>\n` per file, sorted by path). With `CHECK_BASE=<ref>` it also refuses lock lines that changed or disappeared since that ref.
 
-```sh
-v=universal/v1.1.0
-(cd "$v" && LC_ALL=C find . -type f \( -name '*.md' -o -name '*.yaml' \) | sed 's|^\./||' | LC_ALL=C sort \
-  | while IFS= read -r f; do printf '%s\n%s\n' "$f" "$(wc -c < "$f" | tr -d ' ')"; cat "$f"; printf '\n'; done \
-  | shasum -a 256 | sed "s|^\([0-9a-f]*\).*|$v sha256:\1|") >> versions.lock
-```
-
-Serve the repository locally for a dev server (`GINKGO_WORKFLOWS_URL=http://127.0.0.1:4300`):
+Install once with `pnpm install`. Serve the repository locally for a dev server (`GINKGO_WORKFLOWS_URL=http://127.0.0.1:4300`):
 
 ```sh
 python3 -m http.server 4300 --bind 127.0.0.1

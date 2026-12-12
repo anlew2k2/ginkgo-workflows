@@ -1,0 +1,14 @@
+{
+  "name": "ginkgo-workflows",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.3.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "lock": "node scripts/check.mjs --lock"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}
