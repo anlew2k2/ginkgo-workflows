@@ -38,4 +38,36 @@ describe("repository content", () => {
     expect(writePrd?.actions).toEqual(["draft-prd", "ask-product-decisions"]);
     expect(index?.stages.at(-1)?.steps.map((step) => step.type)).toEqual(["synthesis"]);
   });
+
+  it("universal v1.0.0 runs its fixed steps one at a time, each stage ending in close", async () => {
+    const { index, issues } = await checkVersion(root, "universal", "v1.0.0");
+    expect(issues).toEqual([]);
+    const shape = index?.stages.map((stage) => [stage.id, stage.steps.map((step) => step.id)]);
+    expect(shape).toEqual([
+      ["define", ["understand", "assess", "clarify", "specify", "close"]],
+      ["plan", ["approach", "detail", "preflight", "close"]],
+      ["do", ["execute", "close"]],
+      ["check", ["review-spec", "review-quality", "review-compliance", "close"]],
+      ["deliver", ["handover", "report", "close"]],
+    ]);
+    for (const stage of index?.stages ?? []) {
+      const steps = stage.steps;
+      expect(steps.at(-1)?.type).toBe("synthesis");
+      const declared = steps.filter((step) => step.type === "task");
+      for (const [position, step] of declared.entries()) {
+        const previous = declared[position - 1];
+        expect(step.dependsOn ?? []).toEqual(previous === undefined ? [] : [previous.id]);
+      }
+    }
+    expect(index?.stages.flatMap((stage) => stage.steps).some((step) => step.writesCode === true)).toBe(false);
+  });
+
+  it("universal asks the user only in clarify, approach and the plan confirmation", async () => {
+    const { index } = await checkVersion(root, "universal", "v1.0.0");
+    const askers = index?.stages.flatMap((stage) => stage.steps.filter((step) => step.actions.includes("ask-human")).map((step) => `${stage.id}.${step.id}`));
+    expect(askers).toEqual(["define.clarify", "plan.approach", "plan.close"]);
+    const planClose = await readFile(join(root, "universal/v1.0.0/steps/plan-close.md"), "utf8");
+    expect(planClose).toContain("The confirmation always happens.");
+    expect(planClose).toContain("`ask-human`");
+  });
 });

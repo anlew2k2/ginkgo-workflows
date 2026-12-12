@@ -1,3 +1,4 @@
 # Content hash of every released workflow version. Append-only: written by `pnpm lock`, never edited.
 developer/v1.0.0 sha256:9779398093d1e588a41cf485c1d6cb4132d964222fc07213a4fc77bb54b4e9e5
 product-owner/v1.0.0 sha256:af929d64dd1cbbb4710f324de12931982df183cca9bf38afb7aaca7ebb4a216b
+universal/v1.0.0 sha256:18efda6eaf94da2a4a435aa90ae49e56835d8dc9f9f61352d1a456aa6a65db5e
