@@ -2,3 +2,4 @@
 workflows:
   - {slug: developer, current: v1.0.0}
   - {slug: product-owner, current: v1.0.0}
+  - {slug: universal, current: v1.0.0}
