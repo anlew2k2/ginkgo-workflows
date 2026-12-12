@@ -1,0 +1,37 @@
+# Structure only; every instruction is a Markdown file in this folder.
+# Every step runs, in order, for every task. A step that does not apply to the task returns NO_OP with its reason.
+actions: [evidence, work-item, quality-bar, review-protocol]
+stages:
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - {id: understand, type: task, instruction: steps/define-understand.md, actions: [evidence]}
+      - {id: assess, type: task, depends_on: [understand], instruction: steps/define-assess.md}
+      - {id: clarify, type: task, depends_on: [assess], instruction: steps/define-clarify.md, actions: [ask-human]}
+      - {id: specify, type: task, depends_on: [clarify], instruction: steps/define-specify.md}
+      - {id: close, type: synthesis, instruction: steps/define-close.md}
+  - id: plan
+    instruction: stages/plan.md
+    steps:
+      - {id: approach, type: task, instruction: steps/plan-approach.md, actions: [ask-human]}
+      - {id: detail, type: task, depends_on: [approach], instruction: steps/plan-detail.md}
+      - {id: preflight, type: task, depends_on: [detail], instruction: steps/plan-preflight.md, actions: [evidence]}
+      - {id: close, type: synthesis, instruction: steps/plan-close.md, actions: [ask-human]}
+  - id: do
+    instruction: stages/do.md
+    steps:
+      - {id: execute, type: plan, instruction: steps/do-execute.md}
+      - {id: close, type: synthesis, instruction: steps/do-close.md, actions: [evidence]}
+  - id: check
+    instruction: stages/check.md
+    steps:
+      - {id: review-spec, type: task, instruction: steps/check-review-spec.md, actions: [review-protocol, evidence]}
+      - {id: review-quality, type: task, instruction: steps/check-review-quality.md, actions: [review-protocol, quality-bar]}
+      - {id: review-compliance, type: task, instruction: steps/check-review-compliance.md, actions: [review-protocol]}
+      - {id: close, type: synthesis, instruction: steps/check-close.md}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: handover, type: task, instruction: steps/deliver-handover.md}
+      - {id: report, type: task, depends_on: [handover], instruction: steps/deliver-report.md, actions: [evidence]}
+      - {id: close, type: synthesis, instruction: steps/deliver-close.md}
