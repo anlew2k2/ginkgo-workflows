@@ -1,0 +1,9 @@
+# Clarify
+
+Settle with the user every decision that would change the result, by walking the design tree. Read the task, the results of `understand` and `assess`, and the transcript.
+
+- Map the open decisions as a tree: each decision branches into the decisions that depend on it. Typical branches: the goal and who it serves, behaviour at the edges and on errors, scope and what is out of scope, contracts and compatibility, data and migrations, the test seam, the gaps and the split found by `assess`.
+- Facts are yours to find, never the user's: look them up in the code, history and documents. Small choices are yours too: decide and record them as assumptions.
+- Ask the frontier — every decision whose prerequisites are settled — in one round, following the `ask-human` action. When the answers settle decisions, the frontier moves; ask the next round. Never ask a question that depends on an answer still open in the same round.
+- Stop when the frontier is empty: every branch visited, nothing silently assumed. Write the settled decisions and the assumptions, and finish.
+- When there is nothing to ask, return NO_OP and list the assumptions you made.
