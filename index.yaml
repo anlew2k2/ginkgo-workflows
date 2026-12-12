@@ -1,4 +1,4 @@
 # Workflow registry. New runs use `current`; roll back by pointing `current` at an older version.
 workflows:
   - {slug: product-owner, current: v1.0.1}
-  - {slug: universal, current: v1.1.0}
+  - {slug: universal, current: v1.2.0}
