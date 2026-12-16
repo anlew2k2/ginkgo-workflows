@@ -1,0 +1,29 @@
+# Structure only; every instruction is a Markdown file in this folder.
+# Five stages, two steps each (deliver: one): the task does the stage's work, the synthesis does the second step and
+# closes the stage. Actions named skill-* are fixed skills, versioned with the workflow.
+actions: [evidence, ask-human, breakdown-criteria, specify, work-item, review-protocol, review-correctness, review-tests, review-maintainability, skill-grilling, skill-tdd, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]
+stages:
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - {id: understand, type: task, instruction: steps/define-understand.md, actions: [evidence, ask-human]}
+      - {id: breakdown, type: synthesis, instruction: steps/define-breakdown.md, actions: [breakdown-criteria, ask-human]}
+  - id: plan
+    instruction: stages/plan.md
+    steps:
+      - {id: clarify, type: task, instruction: steps/plan-clarify.md, actions: [skill-grilling, ask-human, evidence, breakdown-criteria]}
+      - {id: finalize, type: synthesis, instruction: steps/plan-finalize.md, actions: [specify, evidence, ask-human, breakdown-criteria]}
+  - id: do
+    instruction: stages/do.md
+    steps:
+      - {id: implement, type: task, instruction: steps/do-implement.md, actions: [work-item, evidence, skill-tdd, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]}
+      - {id: review, type: synthesis, instruction: steps/do-review.md, actions: [review-protocol, review-correctness, review-tests, review-maintainability, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]}
+  - id: check
+    instruction: stages/check.md
+    steps:
+      - {id: test, type: task, instruction: steps/check-test.md, actions: [evidence]}
+      - {id: release, type: synthesis, instruction: steps/check-release.md, actions: [review-protocol, evidence, review-correctness, review-tests, review-maintainability]}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: handover, type: synthesis, instruction: steps/deliver-handover.md, actions: [evidence]}
