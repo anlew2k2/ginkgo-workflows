@@ -41,7 +41,8 @@ Instructions orient a capable agent; they do not operate it. An instruction that
 A fixed skill is an action that carries a body of practice every provider must apply the same way: coding conventions, test-first development, grilling. Its id starts with `skill-`.
 
 - It is part of the workflow version: its full text lives in `actions/skill-<name>.md`, hashed and locked with the version. A run never resolves it from the skills installed with a provider, because those differ by provider and machine and change without a version.
-- It opens with its scope (`Applies to:`) and its source (`Source:` name and version of the practice it was taken from), so a reader knows when it binds and where it came from.
+- It opens with its scope (`Applies to:`), so the agent knows when it binds. It carries no source line: it is this workflow's text.
+- It gives what the agent cannot know or easily gets wrong — this workflow's contracts, the pitfalls of a tool, lessons from past runs with their reasons — not general engineering a capable agent already knows, and it states defaults with their reasons rather than commands; a hard rule stays only for an invariant (authority, outward actions, secrets, data).
 - Steps attach the fixed skills they need in `index.yaml`. A skill whose scope does not match the work (for example another language) is skipped. The repository's own rules come first where they keep correctness, safety and compatibility.
 - A skill changes only in a new workflow version. Keep other actions for this workflow's contracts (evidence, asking the user, severities, the Split block, the review protocol).
 - Commits: conventional messages; never push from an agent session.
