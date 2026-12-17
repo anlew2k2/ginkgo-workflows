@@ -1,0 +1,3 @@
+# Lens: tests
+
+Do the tests prove the behaviour the specification asks for, and will they keep protecting it? Every acceptance criterion has a test that fails without the change; tests drive the agreed seams rather than internals; each passes when run on its own, and none depends on time, order or shared state without control; a bugfix has its regression test at a correct seam. Name any anti-pattern of `skill-tdd` you find (implementation-coupled, tautological, mock drift, horizontal slicing). Mutating the code where a test should catch it — removing a guard, a label, a reset — and showing the suite still passes is strong evidence of a weak test; in past runs this lens produced most of the `blocking` findings.
