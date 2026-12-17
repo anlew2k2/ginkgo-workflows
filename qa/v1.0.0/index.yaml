@@ -1,0 +1,31 @@
+# Structure only; every instruction is a Markdown file in this folder.
+# The common lifecycle, two steps per stage (deliver: one): the task does the stage's work, the synthesis closes it.
+# Every step goes on in the run's agent session except the QA review and the release review, which judge the run's
+# work in sessions of their own (session: fresh, API 3.2). Actions named skill-* are fixed skills, versioned with the
+# workflow and read by the agent when their scope applies.
+actions: [evidence, ask-human, upstream-decisions, breakdown-criteria, test-strategy, defect-report, work-item, tools, review-protocol, review-test-validity, review-risk-coverage, review-maintainability, skill-grilling, skill-tdd, skill-diagnosing-bugs, skill-hurl, skill-browser, skill-postgres, skill-redis, skill-github, skill-gopls, skill-atlassian, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]
+stages:
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - {id: understand, type: task, instruction: steps/define-understand.md, actions: [evidence, ask-human, upstream-decisions, tools, skill-github, skill-atlassian]}
+      - {id: scope, type: synthesis, instruction: steps/define-scope.md, actions: [breakdown-criteria, ask-human]}
+  - id: plan
+    instruction: stages/plan.md
+    steps:
+      - {id: clarify, type: task, instruction: steps/plan-clarify.md, actions: [skill-grilling, upstream-decisions, ask-human, evidence, tools, skill-diagnosing-bugs, skill-hurl, skill-browser, skill-postgres, skill-redis, skill-gopls, skill-github]}
+      - {id: finalize, type: synthesis, instruction: steps/plan-finalize.md, actions: [test-strategy, evidence, ask-human, breakdown-criteria]}
+  - id: do
+    instruction: stages/do.md
+    steps:
+      - {id: implement, type: task, instruction: steps/do-implement.md, actions: [work-item, evidence, tools, defect-report, skill-tdd, skill-diagnosing-bugs, skill-hurl, skill-browser, skill-postgres, skill-redis, skill-gopls, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]}
+      - {id: review, type: synthesis, session: fresh, instruction: steps/do-review.md, actions: [review-protocol, review-test-validity, review-risk-coverage, review-maintainability, defect-report, skill-tdd, skill-gopls, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]}
+  - id: check
+    instruction: stages/check.md
+    steps:
+      - {id: verify, type: task, instruction: steps/check-verify.md, actions: [evidence, tools, defect-report, skill-hurl, skill-browser, skill-postgres, skill-redis]}
+      - {id: release, type: synthesis, session: fresh, instruction: steps/check-release.md, actions: [review-protocol, evidence, defect-report, review-test-validity, review-risk-coverage]}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: handover, type: synthesis, instruction: steps/deliver-handover.md, actions: [evidence, skill-github]}
