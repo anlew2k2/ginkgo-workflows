@@ -1,0 +1,33 @@
+# Structure only; every instruction is a Markdown file in this folder.
+# Five stages, two steps each (deliver: one): the task does the stage's work, the synthesis does the second step and
+# closes the stage. Actions named skill-* are fixed skills, versioned with the workflow: engineering practice
+# (grilling, domain modeling, test-driven development, diagnosing bugs, codebase design, coding conventions) and
+# command-line tools (tools policy + postgres, redis, github, hurl, gopls, browser, kubectl, gcloud, atlassian).
+# Every step goes on in the run's agent session except the two reviews, which judge the work in sessions of their
+# own (session: fresh, API 3.2).
+actions: [evidence, ask-human, upstream-decisions, breakdown-criteria, specify, work-item, tools, review-protocol, review-correctness, review-tests, review-maintainability, skill-grilling, skill-domain-modeling, skill-diagnosing-bugs, skill-codebase-design, skill-tdd, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure, skill-postgres, skill-redis, skill-github, skill-hurl, skill-gopls, skill-browser, skill-kubectl, skill-gcloud, skill-atlassian]
+stages:
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - {id: understand, type: task, instruction: steps/define-understand.md, actions: [evidence, ask-human, upstream-decisions, tools, skill-github, skill-atlassian]}
+      - {id: breakdown, type: synthesis, instruction: steps/define-breakdown.md, actions: [breakdown-criteria, ask-human]}
+  - id: plan
+    instruction: stages/plan.md
+    steps:
+      - {id: clarify, type: task, instruction: steps/plan-clarify.md, actions: [upstream-decisions, skill-grilling, skill-domain-modeling, skill-diagnosing-bugs, ask-human, evidence, breakdown-criteria, tools, skill-postgres, skill-redis, skill-hurl, skill-gopls, skill-browser, skill-kubectl, skill-gcloud]}
+      - {id: finalize, type: synthesis, instruction: steps/plan-finalize.md, actions: [specify, skill-codebase-design, evidence, ask-human, breakdown-criteria]}
+  - id: do
+    instruction: stages/do.md
+    steps:
+      - {id: implement, type: task, instruction: steps/do-implement.md, actions: [work-item, evidence, tools, skill-tdd, skill-codebase-design, skill-domain-modeling, skill-diagnosing-bugs, skill-postgres, skill-redis, skill-hurl, skill-gopls, skill-browser, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]}
+      - {id: review, type: synthesis, session: fresh, instruction: steps/do-review.md, actions: [review-protocol, review-correctness, review-tests, review-maintainability, skill-tdd, skill-codebase-design, skill-gopls, skill-go-convention, skill-go-structure, skill-node-convention, skill-node-structure, skill-react-convention, skill-react-structure]}
+  - id: check
+    instruction: stages/check.md
+    steps:
+      - {id: test, type: task, instruction: steps/check-test.md, actions: [evidence, tools, skill-hurl, skill-browser, skill-postgres, skill-redis]}
+      - {id: release, type: synthesis, session: fresh, instruction: steps/check-release.md, actions: [review-protocol, evidence, review-correctness, review-tests, review-maintainability]}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: handover, type: synthesis, instruction: steps/deliver-handover.md, actions: [evidence, skill-github]}
