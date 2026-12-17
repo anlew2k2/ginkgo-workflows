@@ -1,0 +1,24 @@
+# Understand
+
+A first, shallow look at the request: can it be done, should it be done, how big is it, and may this run do exactly what is asked.
+
+## Input
+
+The task and what it links to, the repository's agent instructions and README, and only as much of the code tree as those four questions need.
+
+## Output
+
+What `breakdown` decides from:
+
+- the request in your own words and its type (`feature`, `bugfix`, `refactor`, `chore`, `docs` or `investigation`);
+- whether it is doable here and still needed, with evidence when the behaviour already exists;
+- its scope and a rough size (S, M, L or XL) with the reason;
+- the authority: access to `origin` and whether a branch can be pushed and a pull request opened; the outward actions the request implies and whether the task grants them; the repository rules it conflicts with and who owns each;
+- the open points `plan` must settle.
+
+## Boundaries
+
+- Stay shallow: `plan` reads the code in depth. Do not run the code or try a change.
+- Write nothing to `origin` or any shared system, not even a probe you delete afterwards: a past run wrote and deleted a probe file in `origin`.
+- A rule conflict is not yours to waive, and a request to break a rule is not a waiver unless the task says the requester owns the rule.
+- Ask the user only what blocks the run (missing authority or access, a rule conflict only its owner can settle, a request too ambiguous to classify). Everything else is an open point for `plan`.

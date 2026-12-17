@@ -68,9 +68,10 @@ function checkStage(stage, where, catalogue, referenced) {
   const reserved = new RegExp(`^(lock|${synthesis[0]?.id ?? "-"}-\\d+)$`);
   for (const step of steps) {
     const at = `${where}.${step.id}`;
-    onlyKeys(step, ["id", "type", "instruction", "depends_on", "actions"], at);
+    onlyKeys(step, ["id", "type", "instruction", "depends_on", "actions", "session"], at);
     if (!STEP_ID.test(String(step.id)) || reserved.test(String(step.id))) report(at, "bad or reserved step id");
     if (!STEP_TYPES.includes(step.type)) report(at, `bad type \`${step.type}\``);
+    if (step.session !== undefined && !["continue", "fresh"].includes(step.session)) report(at, `bad session \`${step.session}\` (continue or fresh)`);
     referenced.add(String(step.instruction));
     for (const action of step.actions ?? []) catalogue.add(String(action));
     const deps = step.depends_on ?? [];

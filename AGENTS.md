@@ -17,9 +17,13 @@ scripts/check.mjs          `pnpm check` (rules below), `pnpm lock` (append lock 
 - A released version folder is immutable. A change is a new version: copy, edit, `pnpm lock`, `pnpm check`, commit; add it to the registry or switch `current` in a separate commit.
 - Never edit or delete existing `versions.lock` lines; never delete a version.
 - A version folder contains only `README.md`, `index.yaml` and the files `index.yaml` references, all `.md` or `.yaml`; the hash covers every such file in the folder.
-- `index.yaml` holds structure only: stage and step ids, step types (`plan`, `task`, `synthesis`), `depends_on`, `actions`, instruction paths (no `writes_code` since API 3.0). Each stage has exactly one `synthesis` and at most one `plan`. Every action referenced exists as `actions/<id>.md`.
+- `index.yaml` holds structure only: stage and step ids, step types (`plan`, `task`, `synthesis`), `depends_on`, `actions`, instruction paths, and an optional step `session` (no `writes_code` since API 3.0). Each stage has exactly one `synthesis` and at most one `plan`. Every action referenced exists as `actions/<id>.md`.
 - Workflow text is English, says what to do in that stage or step, and does not restate engine mechanics the worker's locked prompts cover (output JSON, push rules, branch names, placeholders). No `{{` anywhere in workflow files.
 - Public repository: no secrets, tokens, internal hostnames or URLs, customer or personal names, real data.
+
+## Sessions
+
+Since API 3.2 the worker runs a run's steps in one agent session, so the agent keeps what it learned and does not read it again: `session: continue` is the default. Set `session: fresh` only on a step that must judge the run's work independently, such as a code review or a release review; its replan synthesis runs fresh too, while fix nodes continue in the run's session. A fresh session starts with the step's inputs alone, so write its instruction as if nothing was learned before. A version that uses `session` needs a server on API 3.2 or later.
 
 ## Writing instructions
 
