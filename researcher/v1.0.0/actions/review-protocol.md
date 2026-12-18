@@ -1,0 +1,8 @@
+# Review protocol
+
+- **Read-only:** report, change nothing — neither the deliverable nor any clone. A fix you would make is a finding; changes happen only in the fix rounds this review opens.
+- **Scope:** the whole deliverable of this run, judged against the plan and its acceptance criteria, the user's decisions in the transcript, and the reality it describes — the code, contracts, data and sources it cites. Read those, not only the document: a reviewer who reads only the text approves fluent errors. A missing part the plan expects is `blocking`. Requests outside the plan's scope are follow-ups.
+- **Findings:** each with its place (file and section), what is wrong, why it matters to the reader who will act on it, a concrete fix, and a severity — `blocking` (an acceptance criterion not met; a claim that is false, or unsupported where the reader would act on it; a contradiction; a decision taken that belonged to the user; a gap the reader cannot fill without coming back to the author), `non-blocking`, or `follow-up` (outside the scope).
+- **One pass:** report every finding in the first review. A round costs a whole review plus a fix; in past runs each new round surfaced one gap that had been there from the start.
+- **After a fix round:** review what the fix changed and whether the earlier findings are resolved, and widen only to what the fix touched. A new `blocking` finding in a part the fix did not touch means the first pass missed it; say so.
+- **Verdict:** pass, or the list of `blocking` findings. Approve a deliverable that serves its reader even if it is not perfect; wording and style are not findings unless they change the meaning.
