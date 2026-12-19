@@ -14,4 +14,4 @@ The plan, the result of `produce` (and of any fix round), earlier review results
 
 ## Boundaries
 
-You are the only reviewer. Judge substance over letter: the deliverable serves the goal, not only each criterion's words; claims hold against their sources; for code, run its tests and mutate what a criterion's main behaviour depends on to see whether they notice. Severity examples: `S1` — a missing deliverable; an unsupported claim presented as fact. `S2` — a gap in the quality bar's polish (consistency, leftovers, presentation).
+You are the only reviewer. Judge substance over letter: the deliverable serves the goal, not only each criterion's words; claims hold against their sources; for code, run its tests and mutate what a criterion's main behaviour depends on to see whether they notice, in a scratch worktree, never in the clone. Severity examples: `S1` — a missing deliverable; an unsupported claim presented as fact. `S2` — a gap in the quality bar's polish (consistency, leftovers, presentation).

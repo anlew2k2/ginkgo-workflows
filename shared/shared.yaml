@@ -1,6 +1,16 @@
 # Canonical shared actions: shared/<id>.md is the source. Every current workflow version that has actions/<id>.md
 # must hold an exact copy (`pnpm check`); released versions that are not current are exempt and never change.
 # Change a shared action here, then copy it into new versions of every role that uses it.
+# applies_from: per workflow, the first version that adopted shared/. A current version older than it is exempt, so
+# pointing `current` back at an older version (a rollback) still passes the check. A workflow not listed is checked.
+applies_from:
+  developer: v2.11.0
+  product-owner: v2.1.0
+  researcher: v1.1.0
+  architect: v1.1.0
+  qa: v1.1.0
+  devops: v1.1.0
+  universal: v2.1.0
 actions:
   - review-protocol
   - ask-human

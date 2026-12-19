@@ -21,10 +21,22 @@ const MAX_BYTES = 1024 * 1024;
 const SECRETS = [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/, /\bgh[pousr]_[A-Za-z0-9]{36,}/, /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}/, /\bxox[abeoprs]-[A-Za-z0-9-]{10,}/];
 const NOT_WORKFLOWS = new Set([".git", ".github", "node_modules", "scripts", "shared"]);
 const SHARED = join(ROOT, "shared");
-const sharedActions = (parse(readFileSync(join(SHARED, "shared.yaml"), "utf8"))?.actions ?? []).map(String);
 
 const problems = [];
 const report = (where, message) => problems.push(`${where}: ${message}`);
+
+const sharedIndexPath = join(SHARED, "shared.yaml");
+if (!existsSync(sharedIndexPath)) report("shared", "shared/shared.yaml is missing");
+const sharedIndex = (existsSync(sharedIndexPath) && parse(readFileSync(sharedIndexPath, "utf8"))) || {};
+const sharedActions = (sharedIndex.actions ?? []).map(String);
+const sharedFrom = sharedIndex.applies_from ?? {};
+/** Numeric [major, minor, patch] of a valid version, for semantic comparison. */
+const versionParts = (version) => (VERSION.exec(String(version)) ?? []).slice(1).map(Number);
+const olderThan = (a, b) => {
+  const [x, y] = [versionParts(a), versionParts(b)];
+  const i = x.findIndex((part, n) => part !== y[n]);
+  return i >= 0 && x[i] < y[i];
+};
 
 function onlyKeys(value, allowed, where) {
   for (const key of Object.keys(value)) if (!allowed.includes(key)) report(where, `unknown key \`${key}\``);
@@ -112,7 +124,8 @@ function checkStructure(slug, version, dir, files) {
   for (const action of catalogue) referenced.add(`actions/${action}.md`);
   for (const path of referenced) if (!files.includes(path)) report(where, `missing file ${path}`);
   for (const file of files) if (!referenced.has(file)) report(where, `unreferenced file ${file}`);
-  for (const id of sharedActions) {
+  // A version older than its workflow's `applies_from` predates shared/, so a rollback to it stays valid.
+  for (const id of slug in sharedFrom && olderThan(version, sharedFrom[slug]) ? [] : sharedActions) {
     const file = `actions/${id}.md`;
     const source = join(SHARED, `${id}.md`);
     if (files.includes(file) && existsSync(source) && !readFileSync(join(dir, file)).equals(readFileSync(source))) report(where, `${file} differs from shared/${id}.md`);
@@ -169,8 +182,10 @@ if (args.includes("--lock")) {
   lock = readLock(readFileSync(lockPath, "utf8"), "versions.lock");
 }
 
-const sharedFiles = versionFiles(SHARED, "shared");
+const sharedFiles = existsSync(SHARED) ? versionFiles(SHARED, "shared") : [];
 checkText("shared", SHARED, sharedFiles);
+onlyKeys(sharedIndex, ["actions", "applies_from"], "shared/shared.yaml");
+for (const [slug, version] of Object.entries(sharedFrom)) if (!VERSION.test(String(version))) report("shared/shared.yaml", `applies_from.${slug} \`${version}\` is not a version`);
 for (const id of sharedActions) if (!sharedFiles.includes(`${id}.md`)) report("shared/shared.yaml", `lists \`${id}\` but shared/${id}.md is missing`);
 for (const file of sharedFiles) if (file !== "shared.yaml" && !sharedActions.includes(file.replace(/\.md$/, ""))) report("shared", `${file} is not listed in shared.yaml`);
 
