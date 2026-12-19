@@ -1,0 +1,32 @@
+# Structure only; every instruction is a Markdown file in this folder.
+# The common lifecycle: five stages, two steps each (deliver: one). The task does the stage's work; the synthesis
+# closes the stage. The design review and the acceptance review judge the run's work in sessions of their own
+# (session: fresh, API 3.2); every other step goes on in the run's agent session. Actions named skill-* are fixed
+# skills, versioned with the workflow; each opens with its scope. Both reviews follow `review-protocol`, whose
+# canonical text is shared/review-protocol.md.
+actions: [evidence, ask-human, upstream-decisions, delivery, scope-criteria, design-spec, breakdown-criteria, experiments, tools, review-protocol, review-requirements, review-fit, review-failure-modes, review-simplicity, skill-grilling, skill-domain-modeling, skill-codebase-design, skill-github, skill-atlassian, skill-postgres, skill-redis, skill-hurl, skill-gopls, skill-browser]
+stages:
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - {id: understand, type: task, instruction: steps/define-understand.md, actions: [evidence, upstream-decisions, delivery, tools, skill-github, skill-atlassian]}
+      - {id: scope, type: synthesis, instruction: steps/define-scope.md, actions: [scope-criteria, ask-human]}
+  - id: plan
+    instruction: stages/plan.md
+    steps:
+      - {id: clarify, type: task, instruction: steps/plan-clarify.md, actions: [upstream-decisions, skill-grilling, skill-domain-modeling, skill-codebase-design, ask-human, evidence, scope-criteria, tools, skill-github, skill-atlassian, skill-postgres, skill-redis, skill-hurl, skill-gopls, skill-browser]}
+      - {id: finalize, type: synthesis, instruction: steps/plan-finalize.md, actions: [delivery, design-spec, experiments, evidence, ask-human]}
+  - id: do
+    instruction: stages/do.md
+    steps:
+      - {id: design, type: task, instruction: steps/do-design.md, actions: [design-spec, breakdown-criteria, evidence, experiments, delivery, tools, skill-codebase-design, skill-domain-modeling, skill-postgres, skill-redis, skill-hurl, skill-gopls]}
+      - {id: review, type: synthesis, session: fresh, instruction: steps/do-review.md, actions: [review-protocol, ask-human, review-requirements, review-fit, review-failure-modes, review-simplicity, upstream-decisions, breakdown-criteria, evidence, tools, skill-codebase-design, skill-gopls]}
+  - id: check
+    instruction: stages/check.md
+    steps:
+      - {id: verify, type: task, instruction: steps/check-verify.md, actions: [evidence, experiments, breakdown-criteria, tools, skill-postgres, skill-redis, skill-hurl, skill-gopls]}
+      - {id: accept, type: synthesis, session: fresh, instruction: steps/check-accept.md, actions: [review-protocol, ask-human, evidence]}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: handover, type: synthesis, instruction: steps/deliver-handover.md, actions: [delivery, evidence, skill-github]}
