@@ -1,9 +1,9 @@
 # Workflow registry. New runs use `current`; roll back by pointing `current` at an older version.
 workflows:
-  - {slug: developer, current: v2.11.0}
-  - {slug: product-owner, current: v2.1.0}
-  - {slug: researcher, current: v1.1.0}
-  - {slug: architect, current: v1.1.0}
-  - {slug: qa, current: v1.1.0}
-  - {slug: devops, current: v1.1.0}
-  - {slug: universal, current: v2.1.0}
+  - {slug: developer, current: v2.11.1}
+  - {slug: product-owner, current: v2.1.1}
+  - {slug: researcher, current: v1.1.1}
+  - {slug: architect, current: v1.1.1}
+  - {slug: qa, current: v1.1.1}
+  - {slug: devops, current: v1.1.1}
+  - {slug: universal, current: v2.1.1}

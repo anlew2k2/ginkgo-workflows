@@ -22,7 +22,7 @@ A finding has an id `R<round>-<n>`, kept for life: the same root cause keeps its
 - `S2` should fix: fixed only when it is quick and clearly right, otherwise deferred.
 - `S3` follow-up: outside the scope, or for later.
 
-Completeness, wording, style, polish and edge-case matrices are `S2` at most, unless the gap is itself one of the `S1` cases above. A detail the next role settles in its own run without changing the outcome does not block, however precisely you can state it: a past run failed after three fix rounds on such findings, each fix adding text in which the next round found new gaps.
+Every `S1` names in its `claim` which case above it is (criterion unmet, false or unsupported claim, security/data/irreversible, the user's decision, repository rule); a finding that fits none is `S2`. Completeness, wording, style, polish and edge-case matrices are `S2` at most, unless the gap is itself one of the `S1` cases above. A detail the next role settles in its own run without changing the outcome does not block, however precisely you can state it: a past run failed after three fix rounds on such findings, each fix adding text in which the next round found new gaps.
 
 **Status:** `open` → `fixed` (by the fixer) → `verified` or `reopened`; `open` → `disputed` (by the fixer, with evidence) → `upheld` or `withdrawn` (with the reason); an `S2` or `S3` not fixed → `deferred`, which the handover lists; an `S1` the user accepts → `accepted`, a known issue. A `verified` or `withdrawn` id is not raised again unless new execution evidence — a failing test or run, not a new reading — shows an acceptance criterion unmet, a security risk or data loss; it is then `reopened` under its own id with that evidence. An `accepted` id stays accepted.
 
