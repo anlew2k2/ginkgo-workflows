@@ -1,0 +1,29 @@
+# Canonical shared actions: shared/<id>.md is the source. Every current workflow version that has actions/<id>.md
+# must hold an exact copy (`pnpm check`); released versions that are not current are exempt and never change.
+# Change a shared action here, then copy it into new versions of every role that uses it.
+actions:
+  - review-protocol
+  - ask-human
+  - evidence
+  - delivery
+  - experiments
+  - skill-atlassian
+  - skill-browser
+  - skill-codebase-design
+  - skill-diagnosing-bugs
+  - skill-domain-modeling
+  - skill-gcloud
+  - skill-github
+  - skill-go-convention
+  - skill-go-structure
+  - skill-gopls
+  - skill-grilling
+  - skill-hurl
+  - skill-kubectl
+  - skill-node-convention
+  - skill-node-structure
+  - skill-postgres
+  - skill-react-convention
+  - skill-react-structure
+  - skill-redis
+  - skill-tdd

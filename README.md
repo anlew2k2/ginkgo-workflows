@@ -12,12 +12,12 @@ Each workflow is a folder `<slug>/<vX.Y.Z>/` with an `index.yaml` (structure onl
 
 ## Release a version
 
-1. Copy the closest version folder (usually the current `universal`) to the new version and edit the copy. Released folders never change.
+1. Copy the closest version folder (usually the current `universal`) to the new version and edit the copy. Released folders never change. A shared action (`shared/shared.yaml`) changes in `shared/` first and is copied from there.
 2. Keep only the files `index.yaml` references, plus `README.md`, in the version folder.
 3. Run `pnpm lock` to append the version's line to `versions.lock`, then `pnpm check`, and commit the folder with its lock line. Pushing to `main` publishes it once CI's check passes.
 4. In a separate commit, add the workflow to `index.yaml` or point its `current` at the new version.
 
-`pnpm check` checks the registry, the structure of every current version (the rules of the server's API 3.0 decoder), unreferenced or non-content files, placeholders, likely secrets, and that every version folder matches its `versions.lock` hash (SHA-256 over `<path>\n<byte length>\n<content>\n` per file, sorted by path). With `CHECK_BASE=<ref>` it also refuses lock lines that changed or disappeared since that ref.
+`pnpm check` checks the registry, the structure of every current version (the rules of the server's API 3.0 decoder), that a current version's copy of a shared action equals its source in `shared/` (listed in `shared/shared.yaml`) and that every review synthesis runs in a fresh session, unreferenced or non-content files, placeholders, likely secrets, and that every version folder matches its `versions.lock` hash (SHA-256 over `<path>\n<byte length>\n<content>\n` per file, sorted by path). With `CHECK_BASE=<ref>` it also refuses lock lines that changed or disappeared since that ref.
 
 Install once with `pnpm install`. Serve the repository locally for a dev server (`GINKGO_WORKFLOWS_URL=http://127.0.0.1:4300`):
 

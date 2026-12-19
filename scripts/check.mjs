@@ -3,6 +3,7 @@
 //        node scripts/check.mjs --lock               append lock lines for versions not locked yet, then check
 // Structure rules follow the server's API 3.0 decoder (ginkgo-server docs/protocol.md §1); they apply to the
 // versions the registry points at. Every version folder, current or not, must match its lock line.
+// shared/ holds the canonical shared actions (shared/shared.yaml): a current version's copy must equal its source.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
@@ -18,7 +19,9 @@ const LOCK_LINE = /^([a-z][a-z0-9-]{0,31})\/(v\d+\.\d+\.\d+) (sha256:[0-9a-f]{64
 const STEP_TYPES = ["plan", "task", "synthesis"];
 const MAX_BYTES = 1024 * 1024;
 const SECRETS = [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/, /\bgh[pousr]_[A-Za-z0-9]{36,}/, /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}/, /\bxox[abeoprs]-[A-Za-z0-9-]{10,}/];
-const NOT_WORKFLOWS = new Set([".git", ".github", "node_modules", "scripts"]);
+const NOT_WORKFLOWS = new Set([".git", ".github", "node_modules", "scripts", "shared"]);
+const SHARED = join(ROOT, "shared");
+const sharedActions = (parse(readFileSync(join(SHARED, "shared.yaml"), "utf8"))?.actions ?? []).map(String);
 
 const problems = [];
 const report = (where, message) => problems.push(`${where}: ${message}`);
@@ -72,6 +75,7 @@ function checkStage(stage, where, catalogue, referenced) {
     if (!STEP_ID.test(String(step.id)) || reserved.test(String(step.id))) report(at, "bad or reserved step id");
     if (!STEP_TYPES.includes(step.type)) report(at, `bad type \`${step.type}\``);
     if (step.session !== undefined && !["continue", "fresh"].includes(step.session)) report(at, `bad session \`${step.session}\` (continue or fresh)`);
+    if (step.type === "synthesis" && (step.actions ?? []).includes("review-protocol") && step.session !== "fresh") report(at, "a review synthesis (review-protocol) needs `session: fresh`");
     referenced.add(String(step.instruction));
     for (const action of step.actions ?? []) catalogue.add(String(action));
     const deps = step.depends_on ?? [];
@@ -108,6 +112,11 @@ function checkStructure(slug, version, dir, files) {
   for (const action of catalogue) referenced.add(`actions/${action}.md`);
   for (const path of referenced) if (!files.includes(path)) report(where, `missing file ${path}`);
   for (const file of files) if (!referenced.has(file)) report(where, `unreferenced file ${file}`);
+  for (const id of sharedActions) {
+    const file = `actions/${id}.md`;
+    const source = join(SHARED, `${id}.md`);
+    if (files.includes(file) && existsSync(source) && !readFileSync(join(dir, file)).equals(readFileSync(source))) report(where, `${file} differs from shared/${id}.md`);
+  }
   const readme = readFileSync(join(dir, "README.md"), "utf8").split("\n").filter((line) => line.trim() && !line.startsWith("#"));
   if (readme.length === 0) report(where, "README.md has no description paragraph");
 }
@@ -159,6 +168,11 @@ if (args.includes("--lock")) {
   }
   lock = readLock(readFileSync(lockPath, "utf8"), "versions.lock");
 }
+
+const sharedFiles = versionFiles(SHARED, "shared");
+checkText("shared", SHARED, sharedFiles);
+for (const id of sharedActions) if (!sharedFiles.includes(`${id}.md`)) report("shared/shared.yaml", `lists \`${id}\` but shared/${id}.md is missing`);
+for (const file of sharedFiles) if (file !== "shared.yaml" && !sharedActions.includes(file.replace(/\.md$/, ""))) report("shared", `${file} is not listed in shared.yaml`);
 
 const registry = parse(readFileSync(join(ROOT, "index.yaml"), "utf8"));
 onlyKeys(registry, ["workflows"], "index.yaml");
