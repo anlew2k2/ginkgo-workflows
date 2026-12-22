@@ -4,7 +4,11 @@ Turn the settled decisions into the specification and plan the user approves; th
 
 ## Input
 
-The brief of `define`, the deciThe plan, written in full to a file in the run's working folder before the approval is asked, so later stages and a retried attempt read it there:
+The brief of `define`, the decision tree of `clarify`, the transcript, and the repository.
+
+## Output
+
+The plan, written in full to a file in the run's working folder before the approval is asked, so later stages and a retried attempt read it there:
 
 - the specification, following the `specify` action, with the modules and interfaces in the vocabulary of `skill-codebase-design` and the test seams it agrees;
 - slices in the order `do` builds them, each with the acceptance criteria it serves and how it is validated, every criterion served by a slice;
