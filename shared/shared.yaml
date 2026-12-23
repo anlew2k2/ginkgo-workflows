@@ -14,12 +14,14 @@ applies_from:
 actions:
   - review-protocol
   - ask-human
+  - owner-defaults
   - evidence
   - delivery
   - experiments
   - skill-atlassian
   - skill-browser
   - skill-codebase-design
+  - skill-decision-grilling
   - skill-diagnosing-bugs
   - skill-domain-modeling
   - skill-gcloud
