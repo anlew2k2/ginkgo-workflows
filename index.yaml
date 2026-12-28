@@ -7,3 +7,4 @@ workflows:
   - {slug: qa, current: v1.1.1}
   - {slug: devops, current: v1.1.1}
   - {slug: universal, current: v2.1.1}
+  - {slug: video-creator, current: v1.0.0}
