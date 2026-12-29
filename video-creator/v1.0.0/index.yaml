@@ -1,0 +1,32 @@
+# Structure only; every instruction is a Markdown file in this folder.
+# Five stages: the task step does the stage's work, the synthesis closes it. The visual audit and the acceptance
+# review judge the run's work in sessions of their own (session: fresh). `video-contract`, `revision-routing`,
+# `anti-slop` and `visual-rubric` are this workflow's own contracts; the studio repository owns the schemas and
+# scripts they name. Shared actions are exact copies of shared/.
+actions: [evidence, ask-human, upstream-decisions, owner-defaults, delivery, review-protocol, skill-github, video-contract, revision-routing, anti-slop, visual-rubric]
+stages:
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - {id: understand, type: task, instruction: steps/define-understand.md, actions: [evidence, upstream-decisions, owner-defaults, video-contract, revision-routing, skill-github]}
+      - {id: brief, type: synthesis, instruction: steps/define-brief.md, actions: [video-contract, revision-routing, ask-human]}
+  - id: plan
+    instruction: stages/plan.md
+    steps:
+      - {id: storyboard, type: task, instruction: steps/plan-storyboard.md, actions: [video-contract, revision-routing, anti-slop, evidence]}
+      - {id: finalize, type: synthesis, instruction: steps/plan-finalize.md, actions: [video-contract, revision-routing, delivery, ask-human, evidence]}
+  - id: do
+    instruction: stages/do.md
+    steps:
+      - {id: build, type: task, instruction: steps/do-build.md, actions: [video-contract, revision-routing, anti-slop, owner-defaults, evidence]}
+      - {id: rough-cut, type: task, depends_on: [build], instruction: steps/do-rough-cut.md, actions: [video-contract, anti-slop, visual-rubric, evidence]}
+      - {id: visual-audit, type: synthesis, session: fresh, instruction: steps/do-visual-audit.md, actions: [review-protocol, ask-human, visual-rubric, anti-slop, video-contract, evidence]}
+  - id: check
+    instruction: stages/check.md
+    steps:
+      - {id: render, type: task, instruction: steps/check-render.md, actions: [video-contract, visual-rubric, evidence]}
+      - {id: accept, type: synthesis, session: fresh, instruction: steps/check-accept.md, actions: [review-protocol, ask-human, visual-rubric, video-contract, evidence]}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: handover, type: synthesis, instruction: steps/deliver-handover.md, actions: [delivery, owner-defaults, video-contract, revision-routing, evidence, skill-github]}
