@@ -1,0 +1,34 @@
+# Structure only; every instruction is a Markdown file in this folder.
+# Eight creative stages in five stages: define (Story), plan (Style, Asset, Beat, one approval), do (Motion and Audio,
+# independent of each other, then the rough cut), check (Render, then the Creative Director Gate in a fresh session),
+# deliver. `video-contract`, `revision-routing`, `anti-slop`, `creative-rubric` and `rules-loop` are this workflow's own
+# contracts; the studio repository owns the schemas and scripts they name. Shared actions are exact copies of shared/.
+actions: [evidence, ask-human, upstream-decisions, owner-defaults, delivery, review-protocol, skill-github, video-contract, revision-routing, anti-slop, creative-rubric, rules-loop]
+stages:
+  - id: define
+    instruction: stages/define.md
+    steps:
+      - {id: understand, type: task, instruction: steps/define-understand.md, actions: [evidence, upstream-decisions, owner-defaults, video-contract, revision-routing, skill-github]}
+      - {id: brief, type: synthesis, instruction: steps/define-brief.md, actions: [video-contract, revision-routing, rules-loop, ask-human, evidence]}
+  - id: plan
+    instruction: stages/plan.md
+    steps:
+      - {id: style, type: task, instruction: steps/plan-style.md, actions: [video-contract, rules-loop, anti-slop, evidence]}
+      - {id: assets, type: task, depends_on: [style], instruction: steps/plan-assets.md, actions: [video-contract, rules-loop, anti-slop, evidence]}
+      - {id: beat, type: task, depends_on: [assets], instruction: steps/plan-beat.md, actions: [video-contract, rules-loop, evidence]}
+      - {id: finalize, type: synthesis, instruction: steps/plan-finalize.md, actions: [video-contract, revision-routing, delivery, ask-human, evidence]}
+  - id: do
+    instruction: stages/do.md
+    steps:
+      - {id: motion, type: task, instruction: steps/do-motion.md, actions: [video-contract, rules-loop, anti-slop, owner-defaults, evidence]}
+      - {id: audio, type: task, instruction: steps/do-audio.md, actions: [video-contract, rules-loop, owner-defaults, evidence]}
+      - {id: rough-cut, type: synthesis, instruction: steps/do-rough-cut.md, actions: [video-contract, anti-slop, creative-rubric, evidence]}
+  - id: check
+    instruction: stages/check.md
+    steps:
+      - {id: render, type: task, instruction: steps/check-render.md, actions: [video-contract, rules-loop, evidence]}
+      - {id: review, type: synthesis, session: fresh, instruction: steps/check-review.md, actions: [review-protocol, ask-human, creative-rubric, rules-loop, video-contract, evidence]}
+  - id: deliver
+    instruction: stages/deliver.md
+    steps:
+      - {id: handover, type: synthesis, instruction: steps/deliver-handover.md, actions: [delivery, owner-defaults, video-contract, revision-routing, rules-loop, evidence, skill-github]}
